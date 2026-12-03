@@ -2,69 +2,212 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TaskManager</title>
+  <meta name="description" content="Gestión de tareas del equipo de TechSolutions, con o sin conexión a Internet.">
+  <meta name="theme-color" content="#0d6b73">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TaskManager">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="encabezado">
-    <h1>TaskManager</h1>
-    <p>Tareas del equipo de TechSolutions</p>
+  <!-- Pantalla splash: visible mientras la app se prepara -->
+  <div class="splash" id="splash" role="status" aria-live="polite">
+    <div class="splash-contenido">
+      <svg class="splash-logo" viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" rx="112" fill="#0d6b73"/>
+        <path class="splash-check" d="M146 270 L222 344 L370 180" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1 class="splash-nombre">TaskManager</h1>
+      <p class="splash-lema">Tareas del equipo de TechSolutions</p>
+      <div class="splash-progreso" aria-hidden="true"><span></span></div>
+      <p class="splash-estado" id="splash-estado">Preparando la aplicación…</p>
+    </div>
+  </div>
+
+  <header class="barra-superior">
+    <a class="marca" href="#/home" aria-label="TaskManager, ir al inicio">
+      <img src="/icons/logo.svg" alt="" width="32" height="32"> <span>TaskManager</span>
+    </a>
+    <nav class="navegacion" aria-label="Principal">
+      <a href="#/home" data-ruta="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a href="#/tareas" data-ruta="tareas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>
+        <span>Tareas</span>
+      </a>
+      <a href="/reporte" data-ruta="reporte">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span>Reporte</span>
+      </a>
+      <a href="#/ajustes" data-ruta="ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+    <button type="button" class="estado-conexion" id="estado-conexion" title="Sincronizar ahora">
+      <span class="punto" aria-hidden="true"></span>
+      <span id="texto-conexion">En línea</span>
+    </button>
   </header>
 
-  <main class="contenido">
-    <section class="panel panel-formulario" aria-labelledby="titulo-formulario">
-      <h2 id="titulo-formulario">Nueva tarea</h2>
+  <div class="aviso-version" id="aviso-version" role="status" hidden>
+    <span>Hay una nueva versión de TaskManager.</span>
+    <button type="button" class="boton boton-principal" id="btn-actualizar">Actualizar</button>
+  </div>
 
-      <form id="form-tarea" novalidate>
-        <div class="campo">
-          <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" maxlength="120" autocomplete="off">
-          <p class="error-campo" id="error-nombre" role="alert" hidden></p>
-        </div>
+  <main id="principal">
+    <!-- Home: se genera con JavaScript a partir de los datos locales -->
+    <section class="vista" id="vista-home" data-vista="home" aria-labelledby="titulo-home" hidden></section>
 
-        <div class="campo">
-          <label for="descripcion">Descripción</label>
-          <textarea id="descripcion" name="descripcion" rows="3"></textarea>
-        </div>
+    <!-- Tareas -->
+    <section class="vista" id="vista-tareas" data-vista="tareas" aria-labelledby="titulo-tareas" hidden>
+      <div class="titulo-vista">
+        <h1 id="titulo-tareas">Tareas</h1>
+        <p>Registra, edita y da seguimiento a las tareas del equipo.</p>
+      </div>
+      <div class="contenido">
+        <section class="panel panel-formulario" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Nueva tarea</h2>
 
-        <div class="campo">
-          <label for="prioridad">Prioridad</label>
-          <select id="prioridad" name="prioridad">
-            <option value="alta">Alta</option>
-            <option value="media" selected>Media</option>
-            <option value="baja">Baja</option>
-          </select>
-        </div>
+          <form id="form-tarea" novalidate>
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" maxlength="120" autocomplete="off">
+              <p class="error-campo" id="error-nombre" role="alert" hidden></p>
+            </div>
 
-        <div class="acciones-form">
-          <button type="submit" class="boton boton-principal" id="btn-guardar">Guardar tarea</button>
-          <button type="button" class="boton boton-secundario" id="btn-cancelar" hidden>Cancelar edición</button>
-        </div>
-      </form>
+            <div class="campo">
+              <label for="descripcion">Descripción</label>
+              <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+            </div>
+
+            <div class="campo">
+              <label for="prioridad">Prioridad</label>
+              <select id="prioridad" name="prioridad">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+
+            <div class="campo campo-casilla" id="campo-ubicacion">
+              <input type="checkbox" id="con-ubicacion" name="con-ubicacion">
+              <label for="con-ubicacion">Guardar mi ubicación actual</label>
+            </div>
+
+            <div class="acciones-form">
+              <button type="submit" class="boton boton-principal" id="btn-guardar">Guardar tarea</button>
+              <button type="button" class="boton boton-secundario" id="btn-cancelar" hidden>Cancelar edición</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel-lista" aria-labelledby="titulo-lista">
+          <div class="cabecera-lista">
+            <h2 id="titulo-lista">Listado</h2>
+            <div class="filtros" role="group" aria-label="Filtrar por estado" id="filtros">
+              <button type="button" class="filtro activo" data-filtro="todas" aria-pressed="true">Todas <span class="contador" id="cont-todas">0</span></button>
+              <button type="button" class="filtro" data-filtro="pendiente" aria-pressed="false">Pendientes <span class="contador" id="cont-pendiente">0</span></button>
+              <button type="button" class="filtro" data-filtro="en proceso" aria-pressed="false">En proceso <span class="contador" id="cont-en-proceso">0</span></button>
+              <button type="button" class="filtro" data-filtro="terminada" aria-pressed="false">Terminadas <span class="contador" id="cont-terminada">0</span></button>
+            </div>
+          </div>
+
+          <ul class="lista-tareas" id="lista-tareas"></ul>
+          <p class="vacio" id="vacio" hidden></p>
+        </section>
+      </div>
     </section>
 
-    <section class="panel panel-lista" aria-labelledby="titulo-lista">
-      <div class="cabecera-lista">
-        <h2 id="titulo-lista">Tareas</h2>
-        <div class="filtros" role="group" aria-label="Filtrar por estado" id="filtros">
-          <button type="button" class="filtro activo" data-filtro="todas" aria-pressed="true">Todas <span class="contador" id="cont-todas">0</span></button>
-          <button type="button" class="filtro" data-filtro="pendiente" aria-pressed="false">Pendientes <span class="contador" id="cont-pendiente">0</span></button>
-          <button type="button" class="filtro" data-filtro="en proceso" aria-pressed="false">En proceso <span class="contador" id="cont-en-proceso">0</span></button>
-          <button type="button" class="filtro" data-filtro="terminada" aria-pressed="false">Terminadas <span class="contador" id="cont-terminada">0</span></button>
-        </div>
+    <!-- Ajustes -->
+    <section class="vista" id="vista-ajustes" data-vista="ajustes" aria-labelledby="titulo-ajustes" hidden>
+      <div class="titulo-vista">
+        <h1 id="titulo-ajustes">Ajustes</h1>
+        <p>Notificaciones, recursos del dispositivo, instalación y datos.</p>
       </div>
 
-      <ul class="lista-tareas" id="lista-tareas"></ul>
-      <p class="vacio" id="vacio" hidden></p>
+      <div class="ajustes">
+        <section class="panel" aria-labelledby="aj-notificaciones">
+          <h2 id="aj-notificaciones">Notificaciones</h2>
+          <dl class="estado-lista">
+            <div><dt>Permiso</dt><dd id="estado-permiso">—</dd></div>
+            <div><dt>Notificaciones push</dt><dd id="estado-push">—</dd></div>
+          </dl>
+          <div class="acciones-form">
+            <button type="button" class="boton boton-principal" id="btn-notificaciones">Activar notificaciones</button>
+            <button type="button" class="boton boton-secundario" id="btn-probar-notificacion">Enviar prueba</button>
+            <button type="button" class="boton boton-secundario" id="btn-desactivar-push" hidden>Desactivar push</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="aj-ubicacion">
+          <h2 id="aj-ubicacion">Ubicación</h2>
+          <div class="campo campo-casilla">
+            <input type="checkbox" id="ajuste-ubicacion">
+            <label for="ajuste-ubicacion">Marcar "Guardar mi ubicación" por defecto al registrar tareas</label>
+          </div>
+          <dl class="estado-lista">
+            <div><dt>Permiso</dt><dd id="estado-ubicacion">—</dd></div>
+            <div><dt>Última lectura</dt><dd id="lectura-ubicacion">—</dd></div>
+          </dl>
+          <div class="acciones-form">
+            <button type="button" class="boton boton-secundario" id="btn-probar-ubicacion">Obtener ubicación</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="aj-vibracion">
+          <h2 id="aj-vibracion">Vibración</h2>
+          <p class="ayuda">Vibración corta al guardar o terminar una tarea y al sincronizar.</p>
+          <div class="campo campo-casilla">
+            <input type="checkbox" id="ajuste-vibracion">
+            <label for="ajuste-vibracion">Vibrar en eventos importantes</label>
+          </div>
+          <dl class="estado-lista">
+            <div><dt>Soporte</dt><dd id="estado-vibracion">—</dd></div>
+          </dl>
+          <div class="acciones-form">
+            <button type="button" class="boton boton-secundario" id="btn-probar-vibracion">Probar vibración</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="aj-datos">
+          <h2 id="aj-datos">Datos y sincronización</h2>
+          <dl class="estado-lista">
+            <div><dt>Tareas en el dispositivo</dt><dd id="estado-locales">—</dd></div>
+            <div><dt>Cambios por sincronizar</dt><dd id="estado-pendientes">—</dd></div>
+            <div><dt>Última sincronización</dt><dd id="estado-ultima">—</dd></div>
+          </dl>
+          <div class="acciones-form">
+            <button type="button" class="boton boton-principal" id="btn-sincronizar">Sincronizar ahora</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="aj-instalar">
+          <h2 id="aj-instalar">Instalación</h2>
+          <p class="ayuda" id="estado-instalacion">Instala TaskManager para abrirla como una aplicación, sin barra del navegador.</p>
+          <div class="acciones-form">
+            <button type="button" class="boton boton-principal" id="btn-instalar" hidden>Instalar app</button>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
 
   <div class="mensaje" id="mensaje" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/app.js"></script>
+  <script src="/js/datos.js"></script>
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

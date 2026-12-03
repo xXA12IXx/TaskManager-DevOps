@@ -20,6 +20,8 @@ jobs:
           path: |
             app.js
             db.js
+            push.js
+            reporte.js
             server.js
             package.json
             package-lock.json

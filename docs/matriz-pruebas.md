@@ -15,6 +15,17 @@ Fecha de ejecución: ____/____/2026
 | CP09 | Eliminar una tarea que no existe | La API responde 404 "Tarea no encontrada" sin fallar. | | | | docs/evidencias/CP09.png |
 | CP10 | Registrar una tarea con prioridad inválida | La API responde 400 "Prioridad no válida" y no guarda la tarea. | | | | docs/evidencias/CP10.png |
 | CP11 | Registrar una tarea con el nombre solo con espacios | El sistema muestra una validación y no guarda la tarea. | | | | docs/evidencias/CP11.png |
+| CP12 | Registrar una tarea con descripción que no es texto | La API responde 400 y no guarda la tarea. | | | | docs/evidencias/CP12.png |
+| CP13 | Instalar la PWA | El navegador ofrece instalarla y abre en una ventana propia con el ícono de TaskManager. | | | | docs/evidencias/CP13.png |
+| CP14 | Pantalla splash y home | Al abrir se ve el splash con el logotipo y después el home con el resumen y los módulos. | | | | docs/evidencias/CP14.png |
+| CP15 | Reporte generado en el servidor | `/reporte` muestra los totales por estado y prioridad calculados en el servidor. | | | | docs/evidencias/CP15.png |
+| CP16 | Abrir la app sin conexión | La app carga desde la caché y muestra las tareas guardadas en el dispositivo. | | | | docs/evidencias/CP16.png |
+| CP17 | Registrar, editar y eliminar sin conexión | Los cambios se ven al instante con la etiqueta "Sin sincronizar" y se conservan al recargar. | | | | docs/evidencias/CP17.png |
+| CP18 | Sincronizar al recuperar la conexión | Los cambios pendientes llegan al servidor, se notifica "Cambios sincronizados" y desaparece la etiqueta. | | | | docs/evidencias/CP18.png |
+| CP19 | Activar notificaciones | El navegador pide permiso; al aceptarlo llega la notificación "Notificaciones activadas". | | | | docs/evidencias/CP19.png |
+| CP20 | Notificación push entre usuarios | Al registrar una tarea en un navegador, el otro navegador suscrito recibe la notificación push. | | | | docs/evidencias/CP20.png |
+| CP21 | Registrar una tarea con ubicación | El navegador pide permiso de ubicación y la tarea muestra "Ver ubicación". | | | | docs/evidencias/CP21.png |
+| CP22 | Vibración | En un celular Android el dispositivo vibra al guardar o terminar una tarea. | | | | docs/evidencias/CP22.png |
 
 ## Pasos de ejecución
 
@@ -53,6 +64,36 @@ curl -i -X POST http://localhost:3000/api/tareas \
 Esperado: estado 400 y `{"error":"Prioridad no válida"}`.
 
 **CP11.** Escribir solo espacios en el nombre y pulsar Guardar tarea. Verificar que se muestra la validación.
+
+**CP12.** Desde la terminal:
+
+```bash
+curl -i -X POST http://localhost:3000/api/tareas \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Prueba","descripcion":{"a":1}}'
+```
+
+Esperado: estado 400 y `{"error":"La descripción debe ser texto"}`.
+
+**CP13.** En Chrome o Edge, abrir `http://localhost:3000` e ir a Ajustes → Instalar app (o usar el ícono de instalar de la barra de direcciones). Verificar que la app se abre en su propia ventana.
+
+**CP14.** Abrir la app. Verificar que aparece el splash con el logotipo y que después se muestra el home con las tarjetas de resumen, el avance y los accesos a Tareas, Reporte y Ajustes.
+
+**CP15.** Registrar tareas con distintos estados y prioridades y abrir Reporte. Verificar que los totales coinciden.
+
+**CP16.** Con la app ya abierta una vez, abrir DevTools → Network → Offline (o detener el servidor) y recargar. Verificar que la app abre y muestra "Sin conexión" o "Servidor no disponible".
+
+**CP17.** Sin conexión, registrar una tarea, editarla, cambiar su estado y eliminar otra. Recargar la página y verificar que los cambios siguen ahí y que el indicador muestra "N por sincronizar".
+
+**CP18.** Recuperar la conexión. Verificar que el indicador vuelve a "En línea", que aparece la notificación "Cambios sincronizados" y que `GET /api/tareas` contiene los cambios.
+
+**CP19.** Ir a Ajustes → Activar notificaciones y aceptar el permiso. Pulsar "Enviar prueba" y verificar que llega la notificación.
+
+**CP20.** Activar las notificaciones en dos navegadores (por ejemplo, Chrome y Edge). Registrar una tarea en uno y verificar que el otro recibe "Nueva tarea en el equipo".
+
+**CP21.** Marcar "Guardar mi ubicación actual" y registrar una tarea. Aceptar el permiso de ubicación y verificar que la tarea muestra "Ver ubicación" y aparece en la columna Ubicación del reporte.
+
+**CP22.** En un celular Android con la app abierta, guardar una tarea y cambiar otra a "Terminada". Verificar que el teléfono vibra. En Ajustes, "Probar vibración" también debe hacerlo vibrar.
 
 ## Resumen
 

@@ -13,4 +13,22 @@ db.exec(`
   )
 `);
 
+// Migración: agrega las columnas nuevas a una BD existente sin perder datos.
+// - latitud / longitud: ubicación donde se registró la tarea (geolocalización)
+// - id_cliente: identificador generado en el navegador para que una tarea
+//   creada sin conexión no se duplique si se reenvía al sincronizar
+const columnas = db.prepare('PRAGMA table_info(tareas)').all().map((c) => c.name);
+if (!columnas.includes('latitud')) db.exec('ALTER TABLE tareas ADD COLUMN latitud REAL');
+if (!columnas.includes('longitud')) db.exec('ALTER TABLE tareas ADD COLUMN longitud REAL');
+if (!columnas.includes('id_cliente')) db.exec('ALTER TABLE tareas ADD COLUMN id_cliente TEXT');
+db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_tareas_id_cliente ON tareas(id_cliente)');
+
+// Suscripciones a notificaciones push (una por navegador)
+db.exec(`
+  CREATE TABLE IF NOT EXISTS suscripciones (
+    endpoint TEXT PRIMARY KEY,
+    datos TEXT NOT NULL
+  )
+`);
+
 module.exports = db;
