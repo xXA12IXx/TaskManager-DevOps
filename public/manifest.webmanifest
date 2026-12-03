@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "TaskManager · Tareas del equipo",
+  "short_name": "TaskManager",
+  "description": "Registra, organiza y da seguimiento a las tareas del equipo de TechSolutions, con o sin conexión a Internet.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/#/home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f6",
+  "theme_color": "#0d6b73",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "/icons/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Nueva tarea", "short_name": "Nueva", "url": "/#/tareas/nueva", "icons": [{ "src": "/icons/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Reporte", "url": "/reporte", "icons": [{ "src": "/icons/icono-192.png", "sizes": "192x192" }] }
+  ]
+}
